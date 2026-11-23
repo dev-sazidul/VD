@@ -18,6 +18,8 @@ from app.rate_limit import RateLimitHeadersMiddleware, Throttler
 from app.videos.router import router as videos_router
 from app.videos.service import VideosService
 
+import utils.transport
+import utils.session
 logger = logging.getLogger('Bootstrap')
 
 
