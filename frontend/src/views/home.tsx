@@ -20,7 +20,7 @@ export function HeroSection() {
       <div className="rf-container rf-hero-inner">
         <p className="rf-eyebrow">Online Video Downloader</p>
         <h1>Download Public Videos &amp; Reels</h1>
-        <p className="rf-lead">Paste a public link from YouTube, Instagram, TikTok, Facebook, X, Reddit, or Pinterest. ReelFetch lists the qualities that source returns.</p>
+        <p className="rf-lead">Paste a public link from Facebook, YouTube, or TikTok. ReelFetch lists the qualities that source returns.</p>
         <VideoUrlForm
           url={lookup.url}
           notice={lookup.notice}

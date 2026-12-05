@@ -13,7 +13,7 @@ export type PageMetadata = {
 const staticPageMetadata: Record<string, PageMetadata> = {
   '/': {
     title: 'Online Video Downloader for Reels & Shorts | ReelFetch',
-    description: 'Paste a public YouTube, Instagram, TikTok, Facebook, X, Reddit, or Pinterest link. ReelFetch lists the download qualities that source actually returns.',
+    description: 'Paste a public Facebook, YouTube, or TikTok link. ReelFetch lists the download qualities that source actually returns.',
     robots: 'index,follow',
   },
   '/about': {

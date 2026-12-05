@@ -11,18 +11,21 @@ export function PlatformGrid() {
       <div className="rf-container">
         <div className="rf-section-heading">
           <span className="rf-eyebrow">Supported Platforms</span>
-          <h2 id="platforms-heading">Guides for the platforms ReelFetch can check.</h2>
-          <p>Open a platform page for public videos, Reels, or Shorts. A download appears only when that source returns a file.</p>
+          <h2 id="platforms-heading">Available platforms and upcoming guides.</h2>
+          <p>Facebook, YouTube, and TikTok are available now. Instagram, X, Pinterest, and Reddit are Coming Soon.</p>
         </div>
         <div className="rf-platform-grid">
-          {platformRegistry.map(({ id, name, Icon }) => (
-            <Link className="rf-platform-card" href={`/platform/${id}`} key={id} data-testid={`link-platform-${id}`}>
-              <span className="rf-platform-card-icon" aria-hidden="true"><Icon size={21} /></span>
-              <span className="rf-platform-card-title">{name}</span>
-              <PlatformStatusBadge status={getPlatformStatus(id)} />
-              <span className="rf-platform-card-note">Public videos · Guide</span>
-            </Link>
-          ))}
+          {platformRegistry.map(({ id, name, Icon }) => {
+            const status = getPlatformStatus(id);
+            return (
+              <Link className="rf-platform-card" href={`/platform/${id}`} key={id} data-testid={`link-platform-${id}`}>
+                <span className="rf-platform-card-icon" aria-hidden="true"><Icon size={21} /></span>
+                <span className="rf-platform-card-title">{name}</span>
+                <PlatformStatusBadge status={status} />
+                <span className="rf-platform-card-note">{status === 'Available' ? 'Public videos · Guide' : 'Coming Soon · Guide'}</span>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>

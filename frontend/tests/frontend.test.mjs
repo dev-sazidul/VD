@@ -55,3 +55,11 @@ test('backend-api.ts does not buffer Blob in saveFile', () => {
   assert.match(api, /triggerNativeDownload/);
   assert.match(api, /filename\\\*=UTF-8/);
 });
+
+test('next.config.ts configures required security headers', () => {
+  const cfg = fs.readFileSync(path.join(root, 'next.config.ts'), 'utf8');
+  assert.match(cfg, /X-Frame-Options/);
+  assert.match(cfg, /Strict-Transport-Security/);
+  assert.match(cfg, /Content-Security-Policy/);
+  assert.match(cfg, /poweredByHeader:\s*false/);
+});
